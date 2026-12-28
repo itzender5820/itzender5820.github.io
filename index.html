@@ -1,106 +1,190 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0d0d" />
-    <meta name="description" content="Mousiki is a fast, configurable terminal music player for people who want control, simplicity, and a keyboard." />
-    <title>Mousiki — music, without the interface</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="noise" aria-hidden="true"></div>
-    <canvas id="particle-field" aria-hidden="true"></canvas>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Mousiki home">
-        <span class="brand-mark"><i></i><i></i><i></i><i></i><i></i></span>
-        <span>mousiki</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#signal">The signal</a>
-        <a href="#features">Features</a>
-        <a href="#install">Install</a>
-      </nav>
-      <a class="nav-cta" href="https://github.com/itzender5820/mousiki" target="_blank" rel="noreferrer">View on GitHub <span>↗</span></a>
-    </header>
-
-    <main id="top">
-      <section class="hero section-pad">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="pulse-dot"></span> A terminal music player for the signal-seekers</p>
-          <h1>Music,<br /><em>without</em><br />the interface.</h1>
-          <p class="hero-summary">A focused, keyboard-driven player for people who would rather shape the experience than be shaped by it.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/itzender5820/mousiki" target="_blank" rel="noreferrer">Get Mousiki <span>↗</span></a>
-            <a class="text-link" href="#signal">Explore the signal <span>↓</span></a>
-          </div>
-        </div>
-        <div class="hero-art reveal reveal-delay" aria-label="Animated audio spectrum visualization">
-          <div class="orbital orbital-one"></div>
-          <div class="orbital orbital-two"></div>
-          <div class="hero-caption"><span>FFT / LIVE</span><span>01 — 04</span></div>
-          <canvas id="spectrum" width="760" height="760"></canvas>
-          <div class="hero-art-label">your music<br /><strong>in motion</strong></div>
-        </div>
-        <div class="scroll-cue"><span class="scroll-line"></span> Scroll to tune in</div>
-      </section>
-
-      <section class="ticker" aria-label="Mousiki capabilities">
-        <div class="ticker-track"><span>LOCAL LIBRARY</span><b>✳</b><span>ONLINE STREAMING</span><b>✳</b><span>SYNCED LYRICS</span><b>✳</b><span>REAL-TIME VISUALIZERS</span><b>✳</b><span>LOCAL LIBRARY</span><b>✳</b><span>ONLINE STREAMING</span><b>✳</b></div>
-      </section>
-
-      <section class="manifesto section-pad" id="signal">
-        <div class="section-index reveal">01 / THE SIGNAL</div>
-        <div class="manifesto-content">
-          <p class="kicker reveal">Personal preference is not a compromise.</p>
-          <h2 class="reveal">It’s the<br /><span>design goal.</span></h2>
-          <div class="manifesto-note reveal"><span class="note-mark">+</span><p>Mousiki stays out of the way so the music can take over. No layers of UI. No attention economy. Just a sharp, configurable instrument between you and the sound.</p></div>
-        </div>
-      </section>
-
-      <section class="player-stage section-pad">
-        <div class="stage-heading reveal"><span class="section-index">02 / INSIDE THE PLAYER</span><p>Terminal-native by nature.<br />Alive by design.</p></div>
-        <div class="player-frame reveal">
-          <div class="window-bar"><span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span><span class="window-title">mousiki — ~/music</span><span class="window-status">LIVE</span></div>
-          <div class="preview-wrap"><img src="assets/preview.gif" alt="Mousiki terminal interface showing music playback, lyrics and visualizers" /></div>
-          <div class="frame-meta"><span>PLAYBACK / 01</span><span>KEYBOARD FIRST / ALWAYS</span><span>FFT VISUALIZER / ON</span></div>
-        </div>
-      </section>
-
-      <section class="features section-pad" id="features">
-        <div class="section-index reveal">03 / THE TOOLKIT</div>
-        <div class="features-intro reveal"><h2>Everything<br /><span>you need.</span></h2><p>Nothing you don’t.</p></div>
-        <div class="feature-grid">
-          <article class="feature-card feature-card-large reveal"><div class="feature-number">01</div><div class="feature-icon wave-icon"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><h3>See the<br />sound.</h3><p>FFT spectrum, waveform rendering, and spinning disk art turn playback into a living surface.</p><span class="feature-tail">VISUALIZERS / REAL-TIME</span></article>
-          <article class="feature-card reveal reveal-delay"><div class="feature-number">02</div><div class="feature-symbol">⌁</div><h3>Find a<br />frequency.</h3><p>Search and stream online without leaving the terminal. Keep the flow intact.</p><span class="feature-tail">ONLINE / ON DEMAND</span></article>
-          <article class="feature-card reveal reveal-delay-2"><div class="feature-number">03</div><div class="feature-symbol lyrics-symbol">Aa</div><h3>Read<br />between lines.</h3><p>Word-by-word synced lyrics keep the meaning close to the moment.</p><span class="feature-tail">LYRICS / SYNCED</span></article>
-          <article class="feature-card feature-card-wide reveal"><div class="feature-number">04</div><div><h3>Make it<br />yours.</h3><p>Colors, visualizer fluidity, animations, hotkeys — tune every corner to your own workflow.</p></div><div class="swatches"><i></i><i></i><i></i><i></i></div><span class="feature-tail">CONFIG / YOUR RULES</span></article>
-        </div>
-      </section>
-
-      <section class="command-section section-pad">
-        <div class="command-glow"></div>
-        <div class="command-content reveal"><span class="section-index">04 / THE SHORTCUT</span><h2>Stay in<br /><span>the flow.</span></h2><p>Every essential move is one key away. Your hands already know the way.</p></div>
-        <div class="key-stack reveal reveal-delay" aria-label="Mousiki keyboard shortcuts">
-          <div class="key-row"><kbd>/</kbd><span>search your library</span></div>
-          <div class="key-row"><kbd>p</kbd><span>play / pause</span></div>
-          <div class="key-row"><kbd>n</kbd><span>next track</span></div>
-          <div class="key-row"><kbd>m</kbd><span>shuffle mode</span></div>
-          <div class="key-row"><kbd>q</kbd><span>quietly exit</span></div>
-        </div>
-      </section>
-
-      <section class="install section-pad" id="install">
-        <div class="install-card reveal"><div class="install-top"><span class="section-index">05 / BEGIN</span><span class="platforms">LINUX · macOS · TERMUX</span></div><h2>Give your<br /><em>ears</em> a terminal.</h2><p>Open source. Apache 2.0 licensed. Made for the people who still like to know exactly what their tools are doing.</p><div class="install-actions"><a class="button button-primary" href="https://github.com/itzender5820/mousiki" target="_blank" rel="noreferrer">Clone the repo <span>↗</span></a><code>bash setup.sh</code></div></div>
-      </section>
-    </main>
-
-    <footer class="site-footer section-pad"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i><i></i><i></i></span><span>mousiki</span></a><p>Crafted with intention for the terminal.</p><div class="footer-links"><a href="https://github.com/itzender5820/mousiki" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/itzender5820/mousiki/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache 2.0 ↗</a></div></footer>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="script.js"></script>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>itx.ender</title>
+<meta name="claude:search" content="Animated developer portfolio for itx.ender with projects, about and contact views. Monochrome pill-style design with a glossy 3D blob, project status filters, a small terminal and a dark mode toggle.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#e3e3e3;--ac:#0f0f0f;--on:#ededed;--ink:#0f0f0f;--sf:#e8e8e8;--chip:#d0d0d2;--sh:0 3px 12px #0000001c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body.dark{--bg:#0f0f0f;--ac:#ededed;--on:#0f0f0f;--ink:#ededed;--sf:#1b1b1b;--chip:#2c2c2e;--sh:0 3px 12px #0008}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+.wrap{max-width:1238px;margin:auto;padding:0 40px 40px;position:relative;z-index:1}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;height:100px;padding:0 0 0 40px;position:relative;z-index:5}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:30px;letter-spacing:-.02em}
+.logo:before{content:"";width:29px;height:29px;border-radius:50%;background:var(--ink)}
+nav{display:flex;background:var(--sf);border-radius:40px;padding:6px 8px;box-shadow:var(--sh);position:absolute;left:50%;translate:-50%}
+nav a{position:relative;z-index:1;padding:9px 30px;font-weight:600;border-radius:30px;transition:color .3s}
+nav a.on{color:var(--on)}
+#liq{position:absolute;left:-90px;top:-90px;width:calc(100% + 180px);height:calc(100% + 180px);pointer-events:none;overflow:visible;fill:var(--ac)}html{scrollbar-gutter:stable}.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;padding:28px;border-radius:26px;background:var(--sf);box-shadow:var(--sh)}.feat>*{min-width:0}
+.feat .ct{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:12px}.feat .ct b{font-size:23px}.feat p{font-size:16.5px;line-height:1.4;margin:14px 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px}.stats span{background:var(--bg);border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+.feat ul{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;font-size:14.5px;font-weight:600}.feat li{display:flex;gap:10px;align-items:center}
+.feat .row{margin:0 0 10px;gap:12px}
+.term{background:#0f0f0f;color:#ededed;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.eq{flex:1;min-height:130px;display:flex;align-items:flex-end;gap:4px}.eq i{flex:1;background:#ededed;border-radius:4px;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.12)}}
+.term pre{min-height:0;font-size:12.5px;overflow-wrap:anywhere}
+@media(max-width:920px){.feat{grid-template-columns:1fr;padding:18px;gap:18px}.feat ul{grid-template-columns:1fr}}
+.tools{display:flex;gap:18px}
+.ib{width:48px;height:48px;border-radius:50%;background:var(--sf);box-shadow:var(--sh);display:grid;place-items:center;font-size:22px;flex:none;transition:transform .2s}
+.ib:hover,.btn:hover{transform:translateY(-3px)}
+#menu{display:none}
+.view{display:none}
+[data-p=home] #hero{display:grid}
+[data-p=home] #featured,[data-p=projects] #projects,[data-p=about] #about,[data-p=contact] #contact{display:block}
+.view>*,.info>*{animation:in .65s cubic-bezier(.2,.8,.2,1) backwards}
+.view>:nth-child(2),.info>:nth-child(2){animation-delay:.07s}.info>:nth-child(3){animation-delay:.14s}.info>:nth-child(4){animation-delay:.21s}.info>:nth-child(5){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateY(28px)}}
+#hero{grid-template-columns:1fr 400px;padding-left:55px;align-items:start;min-height:420px}
+.tag{display:inline-block;background:var(--chip);border-radius:30px;padding:6px 22px;font-weight:700;font-size:19px}
+h1{font-size:clamp(54px,9vw,112px);font-weight:900;line-height:1;letter-spacing:-.025em;margin-top:8px}
+h3{font-size:20.5px;margin:2px 0 16px}
+.bio{font-size:19px;line-height:1.17;max-width:490px}
+.row{display:flex;gap:20px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:45px;padding:0 28px;border-radius:30px;font-weight:700;background:var(--sf);box-shadow:var(--sh);transition:transform .2s}
+.dk{background:var(--ac);color:var(--on)}
+h2{font-size:43px;font-weight:900;letter-spacing:-.02em}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px;padding-left:16px}
+.fl{display:flex;gap:10px;flex-wrap:wrap}
+.fl button{height:36px;padding:0 20px;border-radius:30px;background:var(--sf);box-shadow:var(--sh);font-weight:700;transition:.25s}
+.fl button.on{background:var(--ac);color:var(--on)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:15px}
+.card{display:grid;grid-template-columns:55px 1fr;gap:17px;padding:17px 17px 14px;border-radius:18px;background:var(--sf);box-shadow:var(--sh);min-height:140px;animation:in .6s backwards;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 26px #0003}
+.ic{width:55px;height:55px;border-radius:13px;background:#0f0f0f;color:#ededed;display:grid;place-items:center;font-size:25px}
+.ic svg{width:28px;height:28px}
+.cb{display:flex;flex-direction:column;min-width:0}
+.ct{display:flex;justify-content:space-between;gap:6px;align-items:start}
+.ct b{font-size:17px;overflow-wrap:anywhere}
+.bd{font-size:12px;font-weight:700;padding:3px 11px;border-radius:20px;white-space:nowrap;color:#222;background:#d2d2d4}
+.Live{background:#c4e6c8;color:#0d4a1f}.Underdeveloped{background:#dccff7;color:#371a78}.Lab{background:#cbdef8;color:#0b386c}
+.card p{font-size:14.5px;line-height:1.2;margin-top:6px}
+.cf{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-weight:700;padding-top:6px}
+.cf .ib{width:34px;height:34px;font-size:14px}
+.box{position:relative;width:100%;max-width:400px;aspect-ratio:400/340;margin:auto}
+.box>*{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bk{animation:bob 9s ease-in-out infinite alternate}
+.fr{mix-blend-mode:difference;pointer-events:none}
+@keyframes bob{to{transform:translateY(-12px) rotate(4deg) scale(1.03)}}
+.dot{position:fixed;border-radius:50%;background:#0f0f0f;animation:bob 6s ease-in-out infinite alternate;z-index:0}
+body.dark .dot{background:#2a2a2a}
+.panel{background:var(--sf);border-radius:28px;padding:36px;box-shadow:var(--sh);max-width:760px;margin:20px auto}
+.panel h2{margin-bottom:14px}.panel p{font-size:19px;line-height:1.5}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.cl>*{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--bg);text-align:left;overflow-wrap:anywhere}
+.cl>*>svg{font-size:24px;flex:none}
+dialog{margin:auto;width:min(520px,92vw);border:0;border-radius:18px;background:#0f0f0f;color:#ededed;padding:20px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.6;min-height:230px}
+@media(max-width:920px){
+header{padding:0 0 0 0;height:84px}.wrap{padding:0 18px 30px}.logo{font-size:24px}.logo:before{width:22px;height:22px}
+#menu{display:grid}
+nav,.tools{position:absolute;right:0;translate:none;left:auto;opacity:0;visibility:hidden;transition:.3s}
+nav{top:72px;flex-direction:column;border-radius:26px;width:200px}
+.tools{top:295px;gap:10px}
+header.open nav,header.open .tools{opacity:1;visibility:visible}
+[data-p=home] #hero{display:block}#hero{padding:0;min-height:0}
+#hero .slot{display:none}
+h1{font-size:clamp(52px,15vw,100px)}h3{font-size:15px}.bio{font-size:14px}.tag{font-size:14px}
+#gh span{display:none}#gh{padding:0 15px;font-size:20px}
+h2{font-size:30px}.ph{padding:0;margin-top:30px}.fl{gap:6px}.fl button{padding:0 13px;font-size:12px;height:30px}
+#grid{grid-template-columns:1fr}.panel{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body data-p="home">
+<i class="dot" style="width:60px;height:60px;right:60px;top:130px"></i><i class="dot" style="width:150px;height:150px;right:-75px;top:180px;animation-duration:8s"></i><i class="dot" style="width:30px;height:30px;left:12px;top:486px"></i><i class="dot" style="width:105px;height:105px;left:-70px;top:520px;animation-duration:10s"></i><i class="dot" style="width:90px;height:90px;right:5px;bottom:-60px"></i>
+<div class="wrap">
+<header><a class="logo" href="#home">itx.ender</a>
+<nav><svg id="liq" aria-hidden="true"><filter id="goo" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -8"/></filter><g></g></svg><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="tools"><a class="ib" href="https://github.com/itzender5820" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><button class="ib" id="term" aria-label="Terminal"><i class="fa-solid fa-terminal"></i></button><button class="ib" id="mode" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button></div>
+<button class="ib" id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></header>
+<main>
+<section class="view" id="hero"><div class="info"><span class="tag">Portfolio</span><h1>itx.ender</h1><h3>Self-taught · Spec-driven · Systems &amp; Creative Engineering</h3><p class="bio">I’m a 17-year-old self-taught spec-driven engineer from India / Punjab. Currently completing 12th standard, so I stay active on projects sometimes, other times focusing on my school curriculum.</p><div class="row"><a class="btn dk" href="#projects">View Projects <i class="fa-solid fa-arrow-right"></i></a><a class="btn" id="gh" href="https://github.com/itzender5820" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></a></div></div>
+<div class="slot" id="s1"><div class="box" id="blob">
+<svg class="bk" viewBox="0 0 400 340"><path fill="var(--chip)" d="M205 8C250 3 290 55 325 105C375 165 395 205 388 250C375 325 310 325 260 312C210 295 180 275 130 300C70 325 5 300 5 235C5 180 60 150 100 100C135 45 165 14 205 8Z"/></svg>
+<svg viewBox="0 0 400 340"><g transform="translate(210 185) rotate(-19)"><path fill="none" stroke="var(--ink)" stroke-width="2" d="M-185 0A185 48 0 0 1 185 0"/></g></svg>
+<canvas id="c"></canvas>
+<svg class="fr" viewBox="0 0 400 340"><g transform="translate(210 185) rotate(-19)"><path fill="none" stroke="#fff" stroke-width="2" d="M-185 0A185 48 0 0 0 185 0"/><circle id="ball" r="10" fill="#fff"/></g></svg>
+<svg viewBox="0 0 400 340" style="pointer-events:none"><text x="210" y="170" text-anchor="middle" fill="#ededed" font-size="27" font-weight="700">itx.ender</text><path fill="var(--ink)" d="M280 57q3 15 16 18q-13 3-16 18q-3-15-16-18q13-3 16-18"/></svg>
+</div></div></section>
+<section class="view" id="featured"><div class="ph"><h2>Main project</h2></div><div id="feat"></div></section>
+<section class="view" id="projects"><div class="ph"><h2>Projects</h2><div class="fl"></div></div><div id="grid"></div></section>
+<section class="view" id="about"><div class="panel"><h2>About</h2><p>I’m itx.ender, a self-taught spec-driven engineer from Punjab, India, working on systems and creative engineering. Much of my work grows around Mousiki, a terminal music player. I’m completing 12th standard, so my project activity shifts with school.</p></div><div id="s2"></div></section>
+<section class="view" id="contact"><div class="panel"><h2>Contact</h2><div class="cl">
+<a href="https://instagram.com/itx._.ender" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span><b>Instagram</b><br>itx._.ender</span></a>
+<button id="dc"><i class="fa-brands fa-discord"></i><span><b>Discord</b><br>itx.ender <small id="cp">(tap to copy)</small></span></button>
+<a href="mailto:itz.ender5820@gmail.com"><i class="fa-solid fa-envelope"></i><span><b>Email</b><br>itz.ender5820@gmail.com</span></a>
+<a href="https://github.com/itzender5820" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span><b>GitHub</b><br>itzender5820</span></a></div></div></section>
+</main></div>
+<dialog id="dlg"><pre id="out"></pre><form method="dialog"><button class="btn" style="background:#ededed;color:#0f0f0f">Close</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=n=>`<i class="fa-solid fa-${n}"></i>`,wave='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 9v6M22 11v2"/></svg>';
+const P=[['mousiki','Live',ic('music'),'Music player for Terminal with beautiful TUI. Live on GitHub with 300+ stars.','300+'],
+['lyrics-pot','Underdeveloped',ic('file-lines'),'Lyrics Pot is directed port of lyricplus in C++ for Mousiki.'],
+['OpenDEC','In Lab',wave,'An open-source audio decoder library build from scratch for Mousiki.'],
+['kine3','In Lab',ic('cube'),'A maths to 2D and 3D animation engine.'],
+['saturn','In Lab',ic('globe'),'A CLI based web browser.'],
+['archimedes','Planned',ic('layer-group'),'An UI and animation engine for terminal build primarily for Mousiki, to be open source under Apache.']];
+const card=(p,i)=>`<article class="card" style="animation-delay:${i*70}ms"><div class="ic">${p[2]}</div><div class="cb"><div class="ct"><b>Itzender5820/${p[0]}</b><span class="bd ${p[1].replace('In ','')}">${p[1]}</span></div><p>${p[3]}</p><div class="cf"><span><i class="fa-regular fa-star"></i> ${p[4]||'—'}</span><a class="ib" target="_blank" rel="noopener" aria-label="Open ${p[0]}" href="https://github.com/itzender5820/${p[0]}">${ic('up-right-from-square')}</a></div></div></article>`;
+const cmd='git clone https://github.com/itzender5820/mousiki\ncd mousiki\ncmake -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build -j"$(nproc)"\n./build/mousiki';
+$('#feat').innerHTML=`<article class="feat"><div><div class="ct"><div class="ic">${ic('music')}</div><b>Itzender5820/mousiki</b><span class="bd Live">Live</span></div>
+<p>A fast, lightweight terminal music player written in C++17, with its own customizable interface built without ncurses. It runs on Linux, macOS and Android through Termux.</p>
+<div class="stats"><span><i class="fa-regular fa-star"></i> 314 stars</span><span>${ic('code-fork')} 26 forks</span><span>C++17</span><span>Apache 2.0</span><span>v0.1.0 beta</span></div>
+<ul>${[['magnifying-glass','Search and stream from YouTube'],['align-left','Synced lyrics'],['chart-simple','Live spectrum and waveform'],['compact-disc','Spinning braille disc art'],['cube','Audio-reactive 3D sphere'],['file-audio','MP3, FLAC, WAV, OGG and more']].map(f=>`<li>${ic(f[0])}<span>${f[1]}</span></li>`).join('')}</ul>
+<div class="row"><a class="btn dk" href="https://github.com/itzender5820/mousiki" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a><button class="btn" id="copy">Copy build commands</button></div><small>Stars and forks as of 29 December 2026</small></div>
+<div class="term"><div class="eq" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="height:${35+i*37%65}%;animation-delay:-${i*7%11/10}s;animation-duration:${.6+i*3%7/8}s"></i>`).join('')}</div><pre>${cmd}</pre><small>Needs CMake 3.16+, libcurl, zlib, ffmpeg and yt-dlp</small></div></article>`;
+$('#copy').onclick=function(){navigator.clipboard.writeText(cmd).then(()=>this.textContent='Copied').catch(()=>this.textContent='Copy from the black box')};
+function show(f){$('#grid').innerHTML=P.filter(p=>f=='All'||p[1]==f).map(card).join('');
+$$('.fl button').forEach(b=>b.classList.toggle('on',b.textContent==f))}
+['All','Live','Underdeveloped','In Lab','Planned'].forEach(f=>{const b=document.createElement('button');b.textContent=f;b.onclick=()=>show(f);$('.fl').append(b)});show('All');
+const lg=$('#liq g'),mk=n=>lg.appendChild(document.createElementNS('http://www.w3.org/2000/svg',n)),set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const pl=mk('rect'),dr=[[17,50,0],[11,66,.06],[7,40,.12],[12,-40,.08],[7,-39,.17],[9,58,.2],[6,76,.1]].map(d=>[mk('circle'),...d]);
+const box=a=>({x:a.offsetLeft+90+a.offsetWidth/2,y:a.offsetTop+90+a.offsetHeight/2,w:a.offsetWidth,h:a.offsetHeight});
+const rect=(b,w,h)=>{w=Math.max(0,w);h=Math.max(0,h);set(pl,{x:b.x-w/2,y:b.y-h/2,width:w,height:h,rx:h/2})};
+const ss=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+const mark=a=>$$('nav a').forEach(l=>l.classList.toggle('on',l==a)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur,raf,busy=false;
+function rest(){const b=box(cur);rect(b,b.w,b.h);dr.forEach(d=>set(d[0],{r:0}));lg.removeAttribute('filter');mark(cur);busy=false}
+function flow(from,to){cancelAnimationFrame(raf);cur=to;if(!from||from==to||calm)return rest();
+const A=box(from),B=box(to),vert=getComputedStyle($('nav')).flexDirection=='column',t0=performance.now();busy=true;mark(from);set(lg,{filter:'url(#goo)'});
+raf=requestAnimationFrame(function step(now){const t=Math.max(0,now-t0)/950;
+if(t<.5){const s=1-ss(0,.3,t);rect(A,A.w*s,A.h*s)}else{const g=ss(.68,1,t),j=t>1?Math.sin((t-1)*17)*Math.exp((1-t)*6)*.24:0;rect(B,B.w*g*(1+j),B.h*g*(1-j))}
+dr.forEach(([c,r,off,lag],i)=>{const p=ss(lag,lag+.8,t),out=Math.pow(Math.max(0,Math.sin(Math.PI*p)),.6);let x=A.x+(B.x-A.x)*p,y=A.y+(B.y-A.y)*p;
+if(vert){x-=(A.w/2+16+Math.abs(off)*.6)*out;y+=(i-3)*7*out}else{x+=(i-3)*7*out;y+=off*out}
+set(c,{cx:x,cy:y,r:r*(.55+.45*out+.12*out*Math.sin(t*22+i))*ss(0,.08,t)*(1-ss(.9,1.08,t))})});
+if(t>.15)mark(t>.85?to:null);
+if(t<1.5)raf=requestAnimationFrame(step);else rest()})}
+function route(){let p=location.hash.slice(1);if(!['projects','about','contact'].includes(p))p='home';
+const m=$('main'),stop=()=>m.getAnimations().forEach(a=>a.cancel()),swap=()=>{stop();document.body.dataset.p=p;const s=$(p=='about'?'#s2':'#s1'),b=$('#blob');if(b.parentNode!=s)s.append(b);scrollTo(0,0)};
+stop();if(cur&&!calm)m.animate({opacity:[1,0]},{duration:160,fill:'forwards'}).onfinish=swap;else swap();
+flow(cur,$$('nav a').find(a=>a.hash=='#'+p));
+setTimeout(()=>$('header').classList.remove('open'),$('header').classList.contains('open')?1400:0)}
+onhashchange=route;onresize=()=>{cancelAnimationFrame(raf);rest()};route();document.fonts.ready.then(()=>{if(!busy)rest()});
+$('#menu').onclick=()=>{$('header').classList.toggle('open');if(!busy)rest()};
+$('#mode').onclick=()=>document.body.classList.toggle('dark');
+$('#dc').onclick=()=>navigator.clipboard.writeText('itx.ender').then(()=>$('#cp').textContent='(copied)').catch(()=>$('#cp').textContent='(copy manually)');
+let tm;$('#term').onclick=()=>{const t='$ whoami\nitx.ender\n\n$ ls projects\n'+P.map(p=>p[0]).join('  ')+'\n\n$ cat contact\ninstagram: itx._.ender\ndiscord: itx.ender\nemail: itz.ender5820@gmail.com\ngithub: itzender5820';let i=0;clearInterval(tm);$('#dlg').showModal();tm=setInterval(()=>{$('#out').textContent=t.slice(0,i+=3);if(i>=t.length)clearInterval(tm)},16)};
+try{
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(400,340,false);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,400/340,.1,50);C.position.z=6.8;
+const E=new THREE.Scene();E.background=new THREE.Color(0x222222);
+[[-4,4,3,4,4,3],[5,1,1,2,6,1.5],[0,-5,2,6,2,.5]].forEach(([x,y,z,w,h,k])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)});
+S.environment=new THREE.PMREMGenerator(R).fromScene(E,.04).texture;
+const n=document.createElement('canvas');n.width=n.height=256;const x=n.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=150+Math.random()*105;d.data.set([v,v,v,255],i)}x.putImageData(d,0,0);
+const T=new THREE.CanvasTexture(n);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(4,2);
+const G=new THREE.SphereGeometry(1,96,72);G.rotateY(-Math.PI/2);const base=G.attributes.position.array.slice();
+const M=new THREE.Mesh(G,new THREE.MeshPhysicalMaterial({color:0x151515,metalness:.6,roughness:.5,roughnessMap:T,bumpMap:T,bumpScale:.006,clearcoat:.35,clearcoatRoughness:.3}));S.add(M);
+const L=new THREE.DirectionalLight(0xffffff,1.2);L.position.set(-3,4,3);S.add(L);
+const lobes=[[-.62,.78,.55],[1,-.03,.55],[-.08,-1,.5],[-1,-.3,.2]];
+let mx=0,my=0;onpointermove=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let f=0;(function loop(ms){requestAnimationFrame(loop);if(!$('#c').offsetParent||busy&&(f^=1))return;const t=still?0:ms/1000,a=G.attributes.position.array;
+for(let i=0;i<a.length;i+=3){const X=base[i],Y=base[i+1],Z=base[i+2];let r=.9;lobes.forEach(([u,v,k],j)=>r+=k*(1+.1*Math.sin(t*1.2+j*2))*Math.pow(Math.max(0,X*u+Y*v),4));r+=.035*Math.sin(3*X+t)*Math.sin(3*Y+t*1.3);a[i]=X*r;a[i+1]=Y*r;a[i+2]=Z*r*.85}
+G.attributes.position.needsUpdate=true;G.computeVertexNormals();
+M.rotation.y+=(mx*.5-M.rotation.y)*.05;M.rotation.x+=(my*.4-M.rotation.x)*.05;
+const q=2.2+Math.sin(t*.6)*.9;$('#ball').setAttribute('cx',185*Math.cos(q));$('#ball').setAttribute('cy',48*Math.sin(q));
+R.render(S,C)})(0);
+}catch(e){$('#c').style.cssText='background:#0f0f0f;width:65%;height:70%;left:19%;top:15%;border-radius:45% 55% 40% 60%'}
+</script></body></html>
